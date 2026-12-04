@@ -224,4 +224,11 @@ enum Caps {
   // The SDK keeps cached collection IDs separate for each incarnation of a bucket, so after a bucket is dropped and
   // recreated with the same name, KV operations don't use collection IDs from the old bucket.
   SDK_TRACKS_BUCKET_INCARNATION = 56;
+
+  // When a couchbase2 operation fails after retrying, the SDK includes the error that caused the last retry in a
+  // "lastException" or "lastError" field of the error context, as specified in SDK-RFC 77.
+  //
+  // The driver has the SDK-specific name of this field, so a new SDK declaring this also needs to add its field name
+  // there.
+  SDK_COUCHBASE2_LAST_ERROR = 57;
 }
